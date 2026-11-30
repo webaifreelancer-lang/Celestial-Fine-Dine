@@ -1,0 +1,775 @@
+<!--
+README / OWNER SETUP
+Fill these [PLUG LATER] values in the CONFIG object near the bottom:
+- phone
+- whatsappNumber
+- swiggyLink
+- zomatoLink
+- swiggyDineoutLink
+- instagram
+- mapsEmbed
+Confirm openingHours and replace the placeholder schemes and menu data.
+Swap --hero-img, --about-img and --reserve-img at the top of the CSS, or set
+CONFIG.heroImage, CONFIG.aboutImage and CONFIG.reserveImage.
+The gallery and images currently use Unsplash placeholders.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1713">
+  <meta name="description" content="Sopariwalas, Celestial Fine Dine - global fusion dining in Thaltej, Ahmedabad. Reserve a table or explore our menu.">
+  <meta property="og:title" content="Sopariwalas - Celestial Fine Dine">
+  <meta property="og:description" content="Desi paan heritage meets a celestial fine-dine experience in Ahmedabad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85">
+  <title>Sopariwalas | The Global Fusion</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 7C18 16 10 29 18 43c7 12 25 11 31-2C55 27 44 13 32 7Z' fill='%231F4D3A'/%3E%3Cpath d='M20 45c8-7 16-15 24-30M31 34c-7 0-12-3-15-7M34 29c5 1 9 0 13-4' fill='none' stroke='%23D9A441' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --leaf:#1F4D3A; --night:#0B1713; --gold:#D9A441; --cream:#F6EFE0;
+      --supari:#7A4B2A; --ink:#183128; --muted:#66756F;
+      --hero-img:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1800&q=86");
+      --about-img:url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1100&q=82");
+      --reserve-img:url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=82");
+      --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Arial,sans-serif;
+      --max:1180px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:78px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    body.locked{overflow:hidden} a{color:inherit;text-decoration:none} button,input,select,textarea{font:inherit}
+    img{display:block;width:100%}.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+    :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .eyebrow{color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    h1,h2,h3{font-family:var(--serif);line-height:1.02} h2{font-size:clamp(2.6rem,6vw,4.6rem);margin:.12em 0}
+    .btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:.55rem;padding:.7rem 1.15rem;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--night);font-size:.82rem;font-weight:800;cursor:pointer;transition:.22s}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.btn-outline{background:transparent;color:var(--cream);border-color:rgba(246,239,224,.55)}
+    .btn-small{min-height:42px;padding:.55rem .95rem;font-size:.76rem}.text-link{font-weight:800;font-size:.82rem;border-bottom:1px solid currentColor}
+    .section{padding:96px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}
+    .section-head p{max-width:420px;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
+
+    /* Announcement */
+    .announcement{position:relative;z-index:31;display:flex;min-height:38px;align-items:center;justify-content:center;padding:7px 50px 7px 16px;background:var(--gold);color:var(--night);font-size:.78rem;text-align:center}
+    .announcement button{position:absolute;right:12px;border:0;background:transparent;color:inherit;font-size:1.1rem;cursor:pointer}
+
+    /* Navbar */
+    .nav{position:fixed;z-index:30;top:38px;left:0;right:0;height:76px;border-bottom:1px solid rgba(246,239,224,.12);background:rgba(11,23,19,.78);color:var(--cream);backdrop-filter:blur(14px);transition:.25s}
+    .announcement.hidden+.nav{top:0}.nav.scrolled{background:rgba(11,23,19,.96)}
+    .nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:.65rem;font-family:var(--serif);font-size:1.45rem;font-weight:700}
+    .brand-mark{width:38px;height:38px}.nav-links{display:flex;align-items:center;gap:22px;font-size:.76rem}
+    .nav-links>a:not(.btn){opacity:.88}.nav-links>a:hover{color:var(--gold)}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid rgba(246,239,224,.3);border-radius:50%;background:transparent;color:var(--cream);cursor:pointer}
+
+    /* Hero */
+    .hero{position:relative;display:grid;min-height:100svh;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(11,23,19,.94) 0%,rgba(11,23,19,.72) 45%,rgba(11,23,19,.22) 100%),var(--hero-img) center/cover;color:var(--cream)}
+    .hero-video{position:absolute;z-index:0;inset:0;width:100%;height:100%;border:0;opacity:.72;object-fit:cover;pointer-events:none}
+    .hero:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(11,23,19,.94) 0%,rgba(11,23,19,.72) 45%,rgba(11,23,19,.22) 100%),linear-gradient(rgba(11,23,19,.12),rgba(11,23,19,.78));pointer-events:none}
+    .hero:after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--night));pointer-events:none}
+    .stars{position:absolute;z-index:2;inset:0;overflow:hidden}.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#ffe69a;box-shadow:0 0 8px #ffe69a;animation:twinkle 3s infinite alternate}
+    .stars i:nth-child(1){left:8%;top:22%;animation-delay:.2s}.stars i:nth-child(2){left:20%;top:72%;animation-delay:1.1s}.stars i:nth-child(3){left:38%;top:18%;animation-delay:.7s}.stars i:nth-child(4){left:61%;top:28%;animation-delay:1.6s}.stars i:nth-child(5){left:76%;top:14%;animation-delay:.4s}.stars i:nth-child(6){left:89%;top:49%;animation-delay:1.2s}.stars i:nth-child(7){left:54%;top:82%;animation-delay:.9s}
+    @keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.8)}}
+    .hero-content{position:relative;z-index:3;padding-top:114px}.hero h1{font-size:clamp(4.6rem,11vw,8.8rem);margin:.15em 0 .08em;letter-spacing:-.055em}
+    .hero h1 span{display:block;color:var(--gold);font-size:.38em;letter-spacing:.28em;text-transform:uppercase}.hero-tagline{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-style:italic}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}    .scroll-cue{position:absolute;z-index:3;bottom:28px;left:50%;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;transform:translateX(-50%)}
+    .scroll-cue:after{content:"";display:block;width:1px;height:32px;margin:8px auto;background:var(--gold)}
+
+    /* Leaf divider */
+    .leaf-divider{height:24px;background:linear-gradient(135deg,transparent 50%,var(--leaf) 51%) 0 0/24px 24px repeat-x}
+
+    /* Schemes */
+    .schemes{background:var(--night);color:var(--cream);padding:35px 0}.schemes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .scheme-card{position:relative;overflow:hidden;padding:24px;border:1px solid rgba(217,164,65,.22);border-radius:14px;background:rgba(246,239,224,.055)}
+    .scheme-card.featured{border-color:rgba(217,164,65,.55)}.scheme-tag{display:block;color:var(--gold);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+    .scheme-card h3{font-size:1.55rem;margin:.55em 0 .25em}.scheme-card p{color:rgba(246,239,224,.72);font-size:.78rem}.scheme-card button{margin-top:12px;padding:0;border:0;background:none;color:var(--gold);font-size:.75rem;font-weight:800;cursor:pointer}
+    .scheme-card.featured:before{content:"Featured";position:absolute;right:-31px;top:16px;width:125px;padding:4px;background:var(--gold);color:var(--night);font-size:.58rem;font-weight:800;text-align:center;transform:rotate(45deg)}
+
+    /* About */
+    .about{background:var(--cream)}.about-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:72px;align-items:center}
+    .about-image{height:520px;border-radius:180px 180px 18px 18px;background:linear-gradient(rgba(11,23,19,.12),rgba(11,23,19,.25)),var(--about-img) center/cover}
+    .about-copy p{color:var(--muted)}.highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .highlight{display:flex;align-items:center;gap:10px;padding:13px;border:1px solid rgba(31,77,58,.12);border-radius:10px;font-size:.78rem;font-weight:700}.highlight b{color:var(--gold)}
+
+    /* Menu */
+    .menu{background:#ede3ce}.menu-tabs{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.menu-tab{white-space:nowrap;padding:9px 15px;border:1px solid rgba(31,77,58,.18);border-radius:999px;background:transparent;color:var(--ink);font-size:.76rem;cursor:pointer}
+    .menu-tab.active{background:var(--leaf);color:var(--cream)}.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:24px}
+    .menu-tools{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:12px;margin-bottom:18px}.menu-search{width:100%;min-height:46px;padding:.7rem 1rem;border:1px solid rgba(31,77,58,.18);border-radius:999px;background:rgba(246,239,224,.72);color:var(--ink)}
+    .menu-empty{grid-column:1/-1;padding:28px;border:1px dashed rgba(31,77,58,.28);border-radius:12px;background:rgba(246,239,224,.55);text-align:center}.menu-empty p{margin:.35rem 0 1rem;color:var(--muted);font-size:.82rem}
+    .menu-admin-toggle{min-height:46px}.menu-admin{display:none;margin-top:22px;padding:20px;border:1px solid rgba(31,77,58,.16);border-radius:12px;background:rgba(246,239,224,.72)}.menu-admin.open{display:block}.menu-admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.menu-admin-grid input,.menu-admin-grid select,.menu-admin-grid textarea{width:100%;min-height:42px;padding:.65rem;border:1px solid rgba(31,77,58,.18);border-radius:8px;background:white}.menu-admin-grid textarea{grid-column:1/-1;min-height:70px}.menu-admin-actions{display:flex;gap:8px;margin-top:12px}.admin-list{display:grid;gap:8px;margin-top:16px}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px;border-bottom:1px solid rgba(31,77,58,.12);font-size:.78rem}.admin-row button{border:0;background:transparent;color:var(--leaf);font-weight:800;cursor:pointer}.menu-card{cursor:pointer}.menu-card .menu-detail{font-size:.68rem;color:var(--leaf);font-weight:800}.availability{display:block;margin-top:5px;font-size:.62rem;font-weight:800;color:#2f783f}.availability.unavailable{color:#9b342d}
+    .menu-source{display:block;margin-top:7px;color:#94752f;font-size:.58rem;font-weight:800;text-transform:uppercase}
+    .menu-dialog{width:min(520px,calc(100% - 32px));padding:0;border:0;border-radius:16px;background:var(--cream);color:var(--ink)}.menu-dialog::backdrop{background:rgba(11,23,19,.78)}.menu-dialog-inner{position:relative;padding:28px}.menu-dialog-close{position:absolute;top:12px;right:12px;width:38px;height:38px;border:1px solid rgba(31,77,58,.18);border-radius:50%;background:transparent;cursor:pointer}.menu-dialog h3{font-size:2rem;margin:.25em 0}.menu-dialog p{color:var(--muted)}
+    .menu-card{position:relative;display:flex;justify-content:space-between;gap:14px;padding:20px;border:1px solid rgba(31,77,58,.12);border-radius:12px;background:rgba(246,239,224,.72)}.menu-card h3{font-size:1.25rem;margin:0 0 4px}.menu-card p{margin:0;color:var(--muted);font-size:.76rem}.menu-meta{text-align:right;white-space:nowrap}.price{display:block;font-weight:800;color:var(--supari)}.diet{display:inline-block;width:8px;height:8px;margin-right:6px;border:1px solid currentColor;border-radius:50%;background:currentColor}.diet.nonveg{color:#9b342d}.diet.veg{color:#2f783f}.popular{display:inline-block;margin-bottom:6px;padding:3px 7px;border-radius:20px;background:rgba(217,164,65,.18);color:#80601f;font-size:.58rem;font-weight:800;text-transform:uppercase}
+
+    /* Order */
+    .order{background:var(--night);color:var(--cream)}.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.order-card{padding:28px;border:1px solid rgba(246,239,224,.12);border-radius:14px;background:rgba(246,239,224,.045)}.order-card h3{font-size:1.65rem;margin:.2em 0}.order-card p{color:rgba(246,239,224,.68);font-size:.78rem}.order-card.hidden{display:none}.order-card.swiggy{border-top:3px solid #ef7e32}.order-card.zomato{border-top:3px solid #e23744}.order-card.whatsapp{border-top:3px solid #45af70}
+
+    /* Reservation */
+    .reservation{position:relative;background:linear-gradient(90deg,rgba(11,23,19,.94),rgba(11,23,19,.82)),var(--reserve-img) center/cover;color:var(--cream)}
+    .reservation-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:48px;align-items:start}.dineout-card{margin-top:28px;padding:20px;border:1px solid rgba(217,164,65,.25);border-radius:12px}.dineout-card h3{margin:0 0 8px}.dineout-card.hidden{display:none}.dineout-card p{font-size:.75rem;color:rgba(246,239,224,.68)}
+    .reserve-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px;border:1px solid rgba(246,239,224,.14);border-radius:16px;background:rgba(246,239,224,.08);backdrop-filter:blur(10px)}
+    .field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:.72rem;font-weight:700}.field input,.field select,.field textarea{width:100%;min-height:46px;padding:.7rem;border:1px solid rgba(246,239,224,.25);border-radius:8px;background:rgba(11,23,19,.72);color:var(--cream)}.field textarea{min-height:82px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);outline:2px solid rgba(217,164,65,.25)}
+    .error{min-height:1em;color:#ffc1b9;font-size:.68rem}.reserve-form .btn{grid-column:1/-1}.confirmation{grid-column:1/-1;padding:16px;border:1px solid rgba(217,164,65,.35);border-radius:10px;background:rgba(217,164,65,.12)}.confirmation.hidden{display:none}.confirmation button{margin-left:8px}
+
+    /* Gallery */
+    .gallery{background:var(--cream)}.gallery-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:12px}.gallery-item{position:relative;overflow:hidden;border:0;border-radius:10px;padding:0;background:#1f4d3a;cursor:pointer}.gallery-item:nth-child(1){grid-column:span 5}.gallery-item:nth-child(2){grid-column:span 7}.gallery-item:nth-child(3){grid-column:span 4}.gallery-item:nth-child(4){grid-column:span 4}.gallery-item:nth-child(5){grid-column:span 4}.gallery-item:nth-child(6){grid-column:span 5}.gallery-item:nth-child(7){grid-column:span 7}.gallery-item img{height:100%;object-fit:cover;transition:.5s}.gallery-item:hover img{transform:scale(1.04)}.lightbox{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:40px;background:rgba(11,23,19,.94)}.lightbox.hidden{display:none}.lightbox img{width:auto;max-width:90vw;height:auto;max-height:82vh;border-radius:8px}.lightbox button{position:absolute;top:20px;right:20px;width:44px;height:44px;border:1px solid rgba(246,239,224,.3);border-radius:50%;background:var(--night);color:var(--cream);cursor:pointer}
+
+    /* Reviews */
+    .reviews{background:#ede3ce}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review-card{padding:24px;border:1px solid rgba(31,77,58,.12);border-radius:12px;background:rgba(246,239,224,.72)}.review-card .stars-text{color:var(--gold);letter-spacing:.12em}.review-card p{color:var(--muted);font-size:.82rem}.review-card strong{font-family:var(--serif);font-size:1.05rem}.placeholder-label{color:#94752f;font-size:.64rem;font-weight:800;text-transform:uppercase}
+
+    /* Contact */
+    .contact{background:var(--cream)}.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;overflow:hidden;border:1px solid rgba(31,77,58,.12);border-radius:16px}.contact-info{padding:38px}.contact-info h2{font-size:3.2rem}.contact-row{display:flex;gap:10px;margin:14px 0;color:var(--muted);font-size:.82rem}.contact-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.contact-actions .btn-outline{color:var(--leaf);border-color:rgba(31,77,58,.28)}.map-wrap{min-height:390px;background:#d8ceb8}.map-wrap iframe{width:100%;height:100%;min-height:390px;border:0}.map-fallback{display:grid;height:390px;place-items:center;background:linear-gradient(rgba(31,77,58,.82),rgba(11,23,19,.88)),url("https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=1000&q=75") center/cover;color:var(--cream);text-align:center}
+
+    /* Footer */
+    footer{background:var(--night);color:var(--cream)}.footer-inner{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:32px 0}.footer-links{display:flex;gap:18px;font-size:.75rem}.footer-credit{grid-column:1/-1;color:rgba(246,239,224,.55);font-size:.68rem}
+    .whatsapp-float{position:fixed;z-index:29;right:18px;bottom:18px;display:grid;width:56px;height:56px;place-items:center;border-radius:50%;background:#46a96e;color:white;box-shadow:0 10px 30px rgba(11,23,19,.28);font-size:1.35rem}.whatsapp-float.hidden{display:none}
+    .ai-chat-float{position:fixed;z-index:29;right:18px;bottom:84px;display:grid;width:56px;height:56px;place-items:center;border:1px solid rgba(217,164,65,.55);border-radius:50%;background:var(--gold);color:var(--night);box-shadow:0 10px 30px rgba(11,23,19,.28);font-family:var(--serif);font-size:1.05rem;font-weight:800;cursor:pointer}
+    .ai-chat-panel{position:fixed;z-index:60;right:18px;bottom:150px;width:min(360px,calc(100% - 36px));overflow:hidden;border:1px solid rgba(217,164,65,.28);border-radius:16px;background:var(--cream);box-shadow:0 22px 60px rgba(11,23,19,.34);transform:translateY(18px);opacity:0;pointer-events:none;transition:.22s}.ai-chat-panel.open{transform:none;opacity:1;pointer-events:auto}
+    .ai-chat-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--night);color:var(--cream)}.ai-chat-head strong{font-family:var(--serif);font-size:1.12rem}.ai-chat-head button{border:0;background:transparent;color:var(--cream);font-size:1.25rem;cursor:pointer}
+    .ai-chat-messages{display:grid;max-height:260px;gap:8px;overflow:auto;padding:14px}.ai-message{max-width:86%;padding:9px 11px;border-radius:10px;font-size:.78rem;line-height:1.5}.ai-message.bot{justify-self:start;background:#e8dfcb;color:var(--ink)}.ai-message.user{justify-self:end;background:var(--leaf);color:white}
+    .ai-chat-actions{display:flex;gap:6px;overflow:auto;padding:0 14px 10px}.ai-chat-actions button{white-space:nowrap;padding:7px 9px;border:1px solid rgba(31,77,58,.18);border-radius:999px;background:white;color:var(--leaf);font-size:.68rem;cursor:pointer}
+    .ai-chat-form{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 14px 14px;border-top:1px solid rgba(31,77,58,.1)}.ai-chat-form input{min-width:0;padding:.65rem;border:1px solid rgba(31,77,58,.18);border-radius:999px;background:white}.ai-chat-form button{width:38px;border:0;border-radius:50%;background:var(--gold);cursor:pointer}
+
+    @media(max-width:900px){
+      .nav-links{gap:12px}.nav-links>a:not(.btn){display:none}.nav-links .nav-reserve{display:inline-flex}.schemes-grid{grid-template-columns:repeat(3,minmax(260px,1fr));overflow-x:auto}.about-layout{gap:38px}.menu-grid{grid-template-columns:1fr}.gallery-grid{grid-auto-rows:170px}
+    }
+    @media(max-width:700px){
+      .wrap{width:min(100% - 32px,var(--max))}.section{padding:68px 0}.section-head{display:block}.nav{height:68px}.announcement.hidden+.nav{top:0}.menu-toggle{display:grid;place-items:center}.nav-links{position:absolute;top:68px;left:16px;right:16px;display:none;padding:12px;border:1px solid rgba(246,239,224,.12);border-radius:12px;background:var(--night)}.nav-links.open{display:flex;align-items:stretch;flex-direction:column}.nav-links>a:not(.btn){display:block;padding:9px}.nav-links .nav-reserve{display:flex}.hero{min-height:760px}.hero-content{padding-top:100px}.hero h1{font-size:clamp(4.2rem,21vw,7rem)}.hero-actions{align-items:flex-start}.hero-actions .btn{width:100%}.scroll-cue{display:none}
+      .schemes{padding:24px 0}.schemes-grid{display:flex}.scheme-card{min-width:82vw}.about-layout,.reservation-layout,.contact-layout{grid-template-columns:1fr}.about-image{height:390px;order:-1}.highlights{grid-template-columns:1fr 1fr}.order-grid,.review-grid{grid-template-columns:1fr}.reservation-layout{gap:28px}.reserve-form{grid-template-columns:1fr;padding:20px}.field.full,.reserve-form .btn{grid-column:auto}.gallery-grid{grid-auto-rows:150px}.gallery-item:nth-child(n){grid-column:span 6}.gallery-item:nth-child(1),.gallery-item:nth-child(2){grid-column:span 12}.contact-layout{border-radius:12px}.contact-info{padding:24px}.footer-inner{grid-template-columns:1fr}.footer-links{flex-wrap:wrap}.footer-credit{grid-column:auto}.menu-tools{grid-template-columns:1fr}.menu-admin-grid{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation:none!important}}
+  </style>
+  <script type="application/ld+json" id="local-business-schema"></script>
+</head>
+<body>
+  <!-- README: Fill CONFIG values below and replace image URLs/CSS variables. [PLUG LATER] values are marked in CONFIG. -->
+  <div class="announcement" id="announcement"><span id="announcement-text"></span><button type="button" aria-label="Dismiss announcement" id="announcement-close">&times;</button></div>
+
+  <!-- Sticky Navbar -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home" aria-label="Sopariwalas home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7C18 16 10 29 18 43c7 12 25 11 31-2C55 27 44 13 32 7Z" fill="#1F4D3A"/><path d="M20 45c8-7 16-15 24-30M31 34c-7 0-12-3-15-7M34 29c5 1 9 0 13-4" fill="none" stroke="#D9A441" stroke-width="2"/></svg>
+        <span>Sopariwalas</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#reserve">Reserve</a><a href="#order">Order</a><a href="#contact">Contact</a>
+        <a class="btn btn-small nav-reserve" href="#reserve">Reserve a Table</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <header class="hero" id="home">
+      <iframe class="hero-video" id="hero-video" title="Celestial Fine Dine cafe video" loading="eager" allow="autoplay; fullscreen" referrerpolicy="no-referrer"></iframe>
+      <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap hero-content reveal">
+        <div class="eyebrow">Celestial Fine Dine · Ahmedabad</div>
+        <h1>Sopariwalas <span>Celestial Fine Dine</span></h1>
+        <div class="hero-tagline">The Global Fusion</div>
+        <div class="hero-actions">
+          <a class="btn" href="#reserve">Reserve a Table <span>↗</span></a>
+          <a class="btn btn-outline" href="#order">Order Online</a>
+          <a class="btn btn-outline" href="#menu">View Menu</a>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#offers">Discover</a>
+    </header>
+
+    <!-- Featured Offers / Schemes -->
+    <section class="schemes" id="offers" aria-labelledby="offers-title">
+      <div class="wrap">
+        <h2 class="sr-only" id="offers-title">Featured offers</h2>
+        <div class="schemes-grid" id="schemes-grid"></div>
+      </div>
+    </section>
+    <div class="leaf-divider" aria-hidden="true"></div>
+
+    <!-- About -->
+    <section class="section about reveal" id="about">
+      <div class="wrap about-layout">
+        <div class="about-image" role="img" aria-label="Elegant restaurant ambience"></div>
+        <div class="about-copy">
+          <div class="eyebrow">Our Story</div>
+          <h2>Heritage with a view of the stars.</h2>
+          <p>At Sopariwalas, familiar Indian warmth meets bold global flavours. Inspired by the spirit of paan culture and the quiet wonder of a night sky, our table brings people together over thoughtful plates and memorable evenings.</p>
+          <div class="highlights">
+            <div class="highlight"><b>✦</b> Global Fusion</div><div class="highlight"><b>✦</b> Fine Dine Ambience</div>
+            <div class="highlight"><b>✦</b> Family & Groups</div><div class="highlight"><b>✦</b> Open Evenings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section class="section menu" id="menu">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">From the Kitchen</div><h2>Menu Highlights</h2></div><p>Bold flavours, local soul and a little celestial flair. <a class="text-link" id="menu-maps-link" target="_blank" rel="noopener">View menu photos on Google Maps ↗</a></p></div>
+        <div class="menu-tools">
+          <label><span class="sr-only">Search menu</span><input class="menu-search" id="menu-search" type="search" placeholder="Search menu items"></label>
+          <button class="btn btn-outline menu-admin-toggle" id="menu-admin-toggle" type="button" style="color:var(--leaf);border-color:rgba(31,77,58,.28)">Menu Admin</button>
+        </div>
+        <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Menu categories"></div>
+        <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        <div class="menu-admin" id="menu-admin">
+          <h3>Owner Menu Manager</h3>
+          <p style="color:var(--muted);font-size:.78rem">Changes are saved in this browser. A production website should use an authenticated backend before launch.</p>
+          <form id="menu-admin-form">
+            <input type="hidden" id="menu-admin-id">
+            <div class="menu-admin-grid">
+              <label><span class="sr-only">Item name</span><input id="menu-admin-name" placeholder="Item name *" required></label>
+              <label><span class="sr-only">Price in rupees</span><input id="menu-admin-price" type="number" min="1" step="1" placeholder="Price in INR *" required></label>
+              <label><span class="sr-only">Category</span><select id="menu-admin-category" required>
+                <option value="">Category *</option><option>Oriental</option><option>Thin Crust Pizza</option><option>Elevated Vegetable Curries</option><option>Soup &amp; Shorbas</option><option>Sweet &amp; Desserts</option><option>Home-Churn Ice Cream</option><option>Salads</option><option>Street Luxe</option><option>Sushi</option><option>Rice &amp; Noodles</option><option>Handcrafted Pasta &amp; Risotto</option>
+              </select></label>
+              <label><span class="sr-only">Food type</span><select id="menu-admin-diet"><option value="">Diet indicator unverified</option><option value="veg">Vegetarian</option><option value="nonveg">Non-vegetarian</option></select></label>
+              <label><span class="sr-only">Availability</span><select id="menu-admin-available"><option value="true">Available</option><option value="false">Unavailable</option></select></label>
+              <textarea id="menu-admin-desc" placeholder="Verified description"></textarea>
+            </div>
+            <div class="menu-admin-actions"><button class="btn btn-small" type="submit" id="menu-admin-save">Save item</button><button class="btn btn-outline btn-small" type="button" id="menu-admin-reset" style="color:var(--leaf);border-color:rgba(31,77,58,.28)">Reset</button></div>
+          </form>
+          <div class="admin-list" id="admin-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Online -->
+    <section class="section order reveal" id="order">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">At Your Door</div><h2>Order Online</h2></div><p>Choose your preferred way to enjoy Sopariwalas.</p></div>
+        <div class="order-grid">
+          <article class="order-card swiggy" id="swiggy-card"><h3>Order on Swiggy</h3><p>Find our latest menu and have favourites delivered.</p><a class="text-link" id="swiggy-link" target="_blank" rel="noopener">Visit Swiggy ↗</a></article>
+          <article class="order-card zomato" id="zomato-card"><h3>Order on Zomato</h3><p>Browse availability and order in a few taps.</p><a class="text-link" id="zomato-link" target="_blank" rel="noopener">Visit Zomato ↗</a></article>
+          <article class="order-card whatsapp" id="whatsapp-order-card"><h3>Order on WhatsApp</h3><p>Send us a ready-to-send order request.</p><a class="text-link" id="whatsapp-order-link" target="_blank" rel="noopener">Start on WhatsApp ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reservation -->
+    <section class="section reservation reveal" id="reserve">
+      <div class="wrap reservation-layout">
+        <aside>
+          <div class="eyebrow">Your Evening</div><h2>Reserve a Table</h2>
+          <p>Tell us when you're coming. Our team will confirm your request on WhatsApp.</p>
+          <div class="dineout-card" id="dineout-card">
+            <h3>Also book via Swiggy Dineout</h3><p>Book instantly and unlock Swiggy Dineout offers.</p>
+            <a class="btn btn-outline btn-small" id="dineout-link" target="_blank" rel="noopener">Book on Swiggy</a>
+            <p>Offers from Swiggy Dineout may vary. Check the app for the latest deals.</p>
+          </div>
+        </aside>
+        <form class="reserve-form" id="reservation-form" novalidate>
+          <div class="field"><label for="name">Full Name *</label><input id="name" name="name" autocomplete="name" required><span class="error" data-error="name"></span></div>
+          <div class="field"><label for="phone">Phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required><span class="error" data-error="phone"></span></div>
+          <div class="field"><label for="date">Date *</label><input id="date" name="date" type="date" required><span class="error" data-error="date"></span></div>
+          <div class="field"><label for="time">Time slot *</label><select id="time" name="time" required><option value="">Select a time</option></select><span class="error" data-error="time"></span></div>
+          <div class="field"><label for="guests">Number of guests *</label><select id="guests" name="guests" required><option value="">Select guests</option></select><span class="error" data-error="guests"></span></div>
+          <div class="field"><label for="occasion">Occasion</label><select id="occasion" name="occasion"><option value="">None</option><option>Birthday</option><option>Anniversary</option><option>Date</option><option>Family</option><option>Business</option><option>Other</option></select></div>
+          <div class="field full"><label for="note">Special request</label><textarea id="note" name="note" placeholder="Dietary needs or a celebration detail"></textarea></div>
+          <button class="btn" type="submit">Send Reservation Request</button>
+          <div class="confirmation hidden" id="confirmation"><strong>Request sent!</strong> The team will confirm on WhatsApp shortly.<button class="text-link" type="button" id="copy-details">Copy details</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section gallery reveal" id="gallery">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Evenings at Sopariwalas</div><h2>A Little Look Inside</h2></div><p>Warm moments, beautiful plates and starlit conversations.</p></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section reviews reveal" id="reviews">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Guest Notes</div><h2>What People Say</h2></div><a class="btn btn-small" id="google-review-link" target="_blank" rel="noopener">Rate us on Google ↗</a></div>
+        <div class="review-grid">
+          <article class="review-card"><span class="placeholder-label">Placeholder - replace with real review</span><div class="stars-text">★★★★★</div><p>"A beautiful setting for an evening with family. The fusion flavours and warm service stood out."</p><strong>Ahmedabad Guest</strong></article>
+          <article class="review-card"><span class="placeholder-label">Placeholder - replace with real review</span><div class="stars-text">★★★★★</div><p>"The ambience feels special without being formal. It is a lovely place for a relaxed celebration."</p><strong>Local Diner</strong></article>
+          <article class="review-card"><span class="placeholder-label">Placeholder - replace with real review</span><div class="stars-text">★★★★★</div><p>"Creative dishes, thoughtful presentation and a cosy evening atmosphere."</p><strong>Weekend Guest</strong></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Location -->
+    <section class="section contact reveal" id="contact">
+      <div class="wrap contact-layout">
+        <div class="contact-info">
+          <div class="eyebrow">Visit Us</div><h2>Find Your Way</h2>
+          <div class="contact-row">⌖ <span id="contact-address"></span></div>
+          <div class="contact-row">◷ <span id="contact-hours"></span></div>
+          <div class="contact-row hidden" id="contact-phone-row">☎ <a id="contact-phone"></a></div>
+          <div class="contact-row hidden" id="instagram-row">◎ <a id="instagram-link" target="_blank" rel="noopener">Follow on Instagram</a></div>
+          <div class="contact-actions"><a class="btn btn-small" id="maps-link" target="_blank" rel="noopener">Open in Google Maps</a></div>
+        </div>
+        <div class="map-wrap" id="map-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">Sopariwalas</a>
+      <div class="footer-links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#reserve">Reserve</a><a href="#contact">Contact</a></div>
+      <div class="footer-credit">© <span id="year"></span> Sopariwalas, Celestial Fine Dine · Website by [Developer Name]</div>
+    </div>
+  </footer>
+  <a class="whatsapp-float hidden" id="whatsapp-float" target="_blank" rel="noopener" aria-label="Contact Sopariwalas on WhatsApp">◉</a>
+  <button class="ai-chat-float" id="ai-chat-float" type="button" aria-label="Open cafe AI assistant" aria-expanded="false">AI</button>
+  <aside class="ai-chat-panel" id="ai-chat-panel" aria-label="Cafe AI assistant">
+    <div class="ai-chat-head"><strong>Sopariwalas Assistant</strong><button type="button" id="ai-chat-close" aria-label="Close assistant">&times;</button></div>
+    <div class="ai-chat-messages" id="ai-chat-messages" aria-live="polite">
+      <div class="ai-message bot">Namaste! I can help with menu highlights, timings, reservations and directions.</div>
+    </div>
+    <div class="ai-chat-actions">
+      <button type="button" data-ai="menu">View menu</button>
+      <button type="button" data-ai="reserve">Reserve table</button>
+      <button type="button" data-ai="hours">Opening hours</button>
+      <button type="button" data-ai="location">Location</button>
+    </div>
+    <form class="ai-chat-form" id="ai-chat-form"><label class="sr-only" for="ai-chat-input">Ask the assistant</label><input id="ai-chat-input" autocomplete="off" placeholder="Ask about the cafe"><button type="submit" aria-label="Send message">➤</button></form>
+  </aside>
+  <dialog class="menu-dialog" id="menu-detail-dialog">
+    <div class="menu-dialog-inner"><button class="menu-dialog-close" type="button" aria-label="Close item details">&times;</button><div id="menu-detail-content"></div></div>
+  </dialog>
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer"><button type="button" aria-label="Close image">&times;</button><img src="" alt=""></div>
+
+  <script>
+    // README: CONFIG is the only place to update links, contact details, image URLs and menu data.
+    const CONFIG = {
+      name: "Sopariwalas",
+      subtitle: "Celestial Fine Dine",
+      tagline: "The Global Fusion",
+      address: "Sopariwalas, The Global Fusion, Next to Baghban Party Plot Road, Thaltej, Ahmedabad, Gujarat 380059",
+      mapsLink: "https://maps.app.goo.gl/zgREYCB6cn7ShVqV7",
+      mapsEmbed: "",                 // [PLUG LATER] Google Maps embed iframe src
+      phone: "099131 99855",
+      whatsappNumber: "919913199855",
+      swiggyLink: "https://www.swiggy.com/search?query=Celestial%20Fine%20Dine",
+      zomatoLink: "https://www.zomato.com/ahmedabad/restaurants?q=Celestial%20Fine%20Dine",
+      swiggyDineoutLink: "",         // [PLUG LATER]
+      instagram: "",                 // [PLUG LATER]
+      reservationWhatsappFallback: true,
+      openingHours: "12:00 PM - 11:30 PM",
+      enableCart: false,
+      adminPin: "",                  // [PLUG LATER] Optional owner PIN for local menu editing
+      menuVerified: false,
+      heroImage: "", aboutImage: "", reserveImage: "",
+      heroVideo: "https://maps.app.goo.gl/8CsWZr9V2WG7RA2N8",
+      schemes: [
+        {title:"Weekday Lunch Combo",description:"A satisfying midday global-fusion lunch experience.",tag:"Lunch",validTill:"2027-12-31",highlight:false},
+        {title:"Birthday Special: Complimentary Dessert",description:"Celebrate with a complimentary dessert for the birthday guest.",tag:"Celebrations",validTill:"2027-12-31",highlight:true},
+        {title:"Weekend Family Platter",description:"A generous sharing platter made for the whole table.",tag:"Family",validTill:"2027-12-31",highlight:false},
+        {title:"Swiggy Dineout Offer",description:"Unlock extra dining benefits through participating Dineout deals.",tag:"Partner Offer",validTill:"2027-12-31",highlight:false}
+      ],
+      // Exact item names and INR prices transcribed from the cafe menu photos supplied by the owner.
+      menu: [
+        ["Oriental","Szechuan Pepper Cottage Cheese & Water Chestnut",599],
+        ["Oriental","Malaysian Cottage Cheese Satay",599],
+        ["Oriental","Thai Basil Mushroom Stir-fry",599],
+        ["Oriental","Vietnamese Veg Rice Paper Rolls",599],
+        ["Oriental","Mapo Tofu Wontons",599],
+        ["Oriental","Crispy Thai Corn Cakes",599],
+        ["Oriental","Chilli Garlic Edamame",599],
+        ["Oriental","Crispy Lotus Stem in Sweet Chilli Glaze",599],
+        ["Thin Crust Pizza","Capers Burrata",799],
+        ["Thin Crust Pizza","Truffle Forest",699],
+        ["Thin Crust Pizza","Tandoori Paneer",699],
+        ["Thin Crust Pizza","Mexican Street",699],
+        ["Thin Crust Pizza","Four Cheese",699],
+        ["Thin Crust Pizza","Pesto & Sun Dried Tomato",699],
+        ["Elevated Vegetable Curries","Pindi Chole",550],
+        ["Elevated Vegetable Curries","Celestial Special Dum Aloo",549],
+        ["Elevated Vegetable Curries","Matar Methi Malai",499],
+        ["Elevated Vegetable Curries","South Indian French Beans & Potato Chettinad",499],
+        ["Elevated Vegetable Curries","Subz Handi Bhuna Masala",499],
+        ["Elevated Vegetable Curries","Vilaiti Subz ki Khurchan",499],
+        ["Elevated Vegetable Curries","Jaipuri Bhindi",499],
+        ["Soup & Shorbas","Smoked Wild Mushroom Cappuccino",349],
+        ["Soup & Shorbas","Broccoli Almond Zuppa",349],
+        ["Soup & Shorbas","Dhaniya Tamatar Ka Moli Shorba",299],
+        ["Soup & Shorbas","Zaffrani Subz Shorba",299],
+        ["Soup & Shorbas","Roasted Bell Pepper & Tomato Soup",299],
+        ["Soup & Shorbas","Peppery Tang",299],
+        ["Soup & Shorbas","Tom Yum Kha",299],
+        ["Sweet & Desserts","Classic Tiramisu",599],
+        ["Sweet & Desserts","Basque Cheesecake",499],
+        ["Sweet & Desserts","Celestial Apple Pie",499],
+        ["Sweet & Desserts","Kunafa Pistachio Creme",499],
+        ["Sweet & Desserts","Rose & Saffron Thandai Cheesecake with Honeycomb Crunch",549],
+        ["Sweet & Desserts","Rabri Tres Leches Cake",499],
+        ["Sweet & Desserts","Punjabi Kheer",249],
+        ["Sweet & Desserts","Golden Bliss Rasgulla",249],
+        ["Sweet & Desserts","Gulab Jamun Delight",249],
+        ["Home-Churn Ice Cream","Classic Vanilla Bean",249],
+        ["Home-Churn Ice Cream","Chocolate Hazelnut Indulgence",249],
+        ["Home-Churn Ice Cream","Sicilian Pistachio",249],
+        ["Home-Churn Ice Cream","Salted Caramel Crunch",249],
+        ["Home-Churn Ice Cream","Seasonal Fresh Fruit",249],
+        ["Home-Churn Ice Cream","Tiramisu Gelato",249],
+        ["Salads","Sauteed Vegetable",399],
+        ["Salads","Garden Symphony Salad",399],
+        ["Salads","Charred Asparagus, Artichoke, Mushroom & Freeze Lettuce",399],
+        ["Salads","Foxtail & Avocado Tabbouleh",349],
+        ["Salads","Leafy Quinoa Salad",349],
+        ["Salads","Watermelon & Feta Cream Salad",349],
+        ["Street Luxe","Avocado Cup",599],
+        ["Street Luxe","Royal Potato Basket",499],
+        ["Street Luxe","Guacamole Poori",499],
+        ["Street Luxe","Dahi Gujia 2.0",399],
+        ["Street Luxe","The Regal Roots",399],
+        ["Street Luxe","The Leafy Affair",399],
+        ["Sushi","Blue Pea, Edamame & Asparagus",699],
+        ["Sushi","Crunchy Avocado",699],
+        ["Sushi","Tempura Fried Tofu & Teriyaki",699],
+        ["Sushi","Avocado & Cream Cheese Sushi",699],
+        ["Sushi","Sushi Boat (4 pieces each)",1299],
+        ["Rice & Noodles","Chilli Basil",499],
+        ["Rice & Noodles","Hakka Noodles",499],
+        ["Rice & Noodles","Pad Thai",499],
+        ["Rice & Noodles","Soba",499],
+        ["Rice & Noodles","Fried Rice",349],
+        ["Rice & Noodles","Steam Rice",299],
+        ["Rice & Noodles","Jasmine Rice",349],
+        ["Handcrafted Pasta & Risotto","Pumpkin & Parmesan Tortellini, Sage & Saffron Emulsion",699],
+        ["Handcrafted Pasta & Risotto","Roasted Bell Pepper & Zucchini Ravioli, Roma Tomatoes & Basil Sauce",699],
+        ["Handcrafted Pasta & Risotto","Thai Green Curry Linguine Genovese",699]
+      ].map(([category,name,price],index)=>({
+        id:`celestial-menu-${index+1}`,category,name,desc:"",price,diet:"",available:null,source:"Uploaded cafe menu"
+      }))
+    };
+
+    function submitReservation(data) {
+      // TODO: connect to backend/Google Form/Formspree
+      console.info("Reservation hook:", data);
+    }
+
+    const $ = (selector, scope=document) => scope.querySelector(selector);
+    const $$ = (selector, scope=document) => [...scope.querySelectorAll(selector)];
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+    }
+    function activeSchemes() {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      return CONFIG.schemes.filter(s => !s.validTill || new Date(s.validTill + "T00:00:00") >= today);
+    }
+    function renderSchemes() {
+      const schemes = activeSchemes();
+      const section = $("#offers");
+      if (!schemes.length) { section.hidden = true; return; }
+      $("#schemes-grid").innerHTML = schemes.map(s => `
+        <article class="scheme-card ${s.highlight?'featured':''}">
+          <span class="scheme-tag">${escapeHtml(s.tag)}</span><h3>${escapeHtml(s.title)}</h3>
+          <p>${escapeHtml(s.description)}</p><button type="button" data-offer="${escapeHtml(s.title)}">Reserve for this offer</button>
+        </article>`).join("");
+      const featured = schemes.find(s => s.highlight);
+      if (featured) $("#announcement-text").textContent = featured.title + " - " + featured.description;
+      else $("#announcement").hidden = true;
+    }
+
+    let menuItems = [];
+    try {
+      const savedMenu = JSON.parse(localStorage.getItem("sopariwalasMenuV2") || "null");
+      menuItems = Array.isArray(savedMenu) && savedMenu.length ? savedMenu : [...CONFIG.menu];
+    } catch {
+      menuItems = [...CONFIG.menu];
+    }
+    menuItems = menuItems.filter(item => {
+      const match = String(item.price).match(/[\d,]+(?:\.\d+)?/);
+      if (!match) return true;
+      const amount = Number(match[0].replace(/,/g,""));
+      return !Number.isFinite(amount) || amount > 0;
+    });
+    let activeMenuCategory = "All";
+
+    function formatPrice(price) {
+      const match = String(price).match(/[\d,]+(?:\.\d+)?/);
+      if (!match) return escapeHtml(price || "Price pending");
+      const numeric = Number(match[0].replace(/,/g,""));
+      return Number.isFinite(numeric) && numeric > 0 ? "₹" + numeric.toLocaleString("en-IN") : "Price pending";
+    }
+
+    function renderMenu(category=activeMenuCategory) {
+      activeMenuCategory = category;
+      const categories=["All",...new Set(menuItems.map(item=>item.category))];
+      $("#menu-tabs").innerHTML = categories.map(c => `<button class="menu-tab ${c===category?'active':''}" type="button" role="tab" aria-selected="${c===category}" data-category="${c}">${c}</button>`).join("");
+      const search = ($("#menu-search").value || "").trim().toLowerCase();
+      const visible = menuItems.filter(i =>
+        (category==="All" || i.category===category) &&
+        (!search || `${i.name} ${i.desc||""} ${i.category}`.toLowerCase().includes(search))
+      );
+      if (!visible.length) {
+        $("#menu-grid").innerHTML = `<div class="menu-empty"><h3>${menuItems.length ? "No matching menu items" : "Menu details pending verification"}</h3><p>${menuItems.length ? "Try another category or search term." : "The Google Maps listing is connected, but it does not provide verified item names and prices. Please upload or enter the approved cafe menu."}</p><a class="btn btn-small" href="${CONFIG.mapsLink}" target="_blank" rel="noopener">View listing & menu photos</a></div>`;
+        return;
+      }
+      $("#menu-grid").innerHTML = visible.map(i => `
+        <article class="menu-card" tabindex="0" role="button" data-menu-id="${escapeHtml(i.id)}" aria-label="View details for ${escapeHtml(i.name)}">
+          <div>
+            ${i.diet ? `<span class="diet ${i.diet==="veg"?"veg":"nonveg"}" aria-label="${i.diet==="veg"?"Vegetarian":"Non-vegetarian"}"></span>` : '<span class="diet veg" style="background:transparent" aria-label="Diet indicator unverified"></span>'}
+            ${i.popular?'<span class="popular">Chef\'s Pick</span>':''}
+            <h3>${escapeHtml(i.name)}</h3><p>${escapeHtml(i.desc||"Listed on the cafe's uploaded menu.")}</p>
+            ${i.available===false?'<span class="availability unavailable">Currently unavailable</span>':i.available===true?'<span class="availability">Available</span>':'<span class="availability">Availability unconfirmed</span>'}
+            ${i.source?`<span class="menu-source">${escapeHtml(i.source)} · INR price</span>`:''}
+          </div>
+          <div class="menu-meta"><span class="price">${formatPrice(i.price)}</span><span class="menu-detail">View details</span></div>
+        </article>`).join("");
+    }
+
+    function saveMenuItems() {
+      localStorage.setItem("sopariwalasMenuV2",JSON.stringify(menuItems));
+      renderMenu();renderAdminList();
+    }
+
+    function resetMenuForm() {
+      $("#menu-admin-id").value="";
+      $("#menu-admin-name").value="";
+      $("#menu-admin-price").value="";
+      $("#menu-admin-category").value="";
+      $("#menu-admin-diet").value="";
+      $("#menu-admin-desc").value="";
+      $("#menu-admin-available").value="true";
+      $("#menu-admin-save").textContent="Save item";
+    }
+
+    function renderAdminList() {
+      $("#admin-list").innerHTML=menuItems.length ? menuItems.map(i=>`
+        <div class="admin-row"><span><strong>${escapeHtml(i.name)}</strong> · ${escapeHtml(i.category)} · ${formatPrice(i.price)}</span><span><button type="button" data-admin-edit="${escapeHtml(i.id)}">Edit</button> <button type="button" data-admin-delete="${escapeHtml(i.id)}">Delete</button></span></div>`).join("") :
+        '<p style="color:var(--muted);font-size:.78rem">No verified menu items added.</p>';
+    }
+
+    function openMenuDetail(id) {
+      const item=menuItems.find(i=>i.id===id);if(!item)return;
+      $("#menu-detail-content").innerHTML=`<div class="eyebrow">${escapeHtml(item.category)}</div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.desc||"Listed on the cafe's uploaded menu.")}</p><strong>${formatPrice(item.price)}</strong><p>${item.diet==="veg"?"Vegetarian":item.diet==="nonveg"?"Non-vegetarian":"Diet indicator unverified"}</p><p>${item.available===false?"Currently unavailable":item.available===true?"Available":"Availability unconfirmed"}</p>${item.source?`<p class="menu-source">${escapeHtml(item.source)}</p>`:''}`;
+      $("#menu-detail-dialog").showModal();
+    }
+
+    function setupAIChat() {
+      const panel=$("#ai-chat-panel"), button=$("#ai-chat-float"), messages=$("#ai-chat-messages");
+      const openChat=()=>{
+        panel.classList.add("open");button.setAttribute("aria-expanded","true");$("#ai-chat-input").focus();
+      };
+      const closeChat=()=>{
+        panel.classList.remove("open");button.setAttribute("aria-expanded","false");
+      };
+      button.addEventListener("click",()=>panel.classList.contains("open")?closeChat():openChat());
+      $("#ai-chat-close").addEventListener("click",closeChat);
+      const addMessage=(text,type="bot")=>{
+        const message=document.createElement("div");
+        message.className="ai-message "+type;
+        message.textContent=text;
+        messages.appendChild(message);
+        messages.scrollTop=messages.scrollHeight;
+      };
+      const answer=(query)=>{
+        const text=query.toLowerCase();
+        if(text.includes("menu")||text.includes("food")||text.includes("dish")){
+          const highlights=menuItems.slice(0,4).map(i=>i.name).join(", ");
+          addMessage(highlights ? `Menu highlights include ${highlights}. Prices are transcribed from the cafe's uploaded menu.` : "The cafe menu is available in the Menu section.");
+        } else if(text.includes("reserve")||text.includes("table")||text.includes("booking")){
+          addMessage("You can send a table request through the reservation form.");
+          $("#reserve").scrollIntoView({behavior:"smooth"});
+        } else if(text.includes("hour")||text.includes("time")||text.includes("open")){
+          addMessage(`Sopariwalas is open ${CONFIG.openingHours}.`);
+        } else if(text.includes("location")||text.includes("address")||text.includes("direction")||text.includes("map")){
+          addMessage(`We are at ${CONFIG.address}.`);
+        } else if(text.includes("phone")||text.includes("call")||text.includes("whatsapp")){
+          addMessage("Call 099131 99855 or use the WhatsApp button for a quick chat.");
+        } else {
+          addMessage("I can help with menu, table reservations, opening hours, location and contact details.");
+        }
+      };
+      $("#ai-chat-form").addEventListener("submit",e=>{
+        e.preventDefault();
+        const input=$("#ai-chat-input");
+        const text=input.value.trim();
+        if(!text)return;
+        addMessage(text,"user");input.value="";
+        window.setTimeout(()=>answer(text),180);
+      });
+      $$("[data-ai]").forEach(action=>{
+        action.addEventListener("click",()=>{
+          const type=action.dataset.ai;
+          const labels={menu:"Show menu highlights",reserve:"I want to reserve a table",hours:"What are the opening hours?",location:"What is the location?"};
+          addMessage(labels[type],"user");
+          window.setTimeout(()=>answer(labels[type]),180);
+        });
+      });
+    }
+
+    function setupMenuManager() {
+      renderMenu();
+      renderAdminList();
+      $("#menu-search").addEventListener("input",()=>renderMenu());
+      $("#menu-admin-toggle").addEventListener("click",()=>{
+        if(CONFIG.adminPin){
+          const pin=prompt("Enter the owner menu PIN:");
+          if(pin!==CONFIG.adminPin)return;
+        }
+        $("#menu-admin").classList.toggle("open");
+      });
+      $("#menu-admin-form").addEventListener("submit",e=>{
+        e.preventDefault();
+        const id=$("#menu-admin-id").value;
+        const item={
+          id:id||"menu-"+Date.now(),
+          name:$("#menu-admin-name").value.trim(),
+          price:Number($("#menu-admin-price").value),
+          category:$("#menu-admin-category").value,
+          diet:$("#menu-admin-diet").value||"",
+          available:$("#menu-admin-available").value==="true",
+          desc:$("#menu-admin-desc").value.trim()
+        };
+        if(!item.name||!item.category||!Number.isFinite(item.price)||item.price<=0)return;
+        if(id){const index=menuItems.findIndex(i=>i.id===id);if(index>=0)menuItems[index]=item}
+        else menuItems.push(item);
+        saveMenuItems();resetMenuForm();
+      });
+      $("#menu-admin-reset").addEventListener("click",resetMenuForm);
+      $("#menu-grid").addEventListener("click",e=>{
+        const card=e.target.closest("[data-menu-id]");
+        if(card)openMenuDetail(card.dataset.menuId);
+      });
+      $("#menu-grid").addEventListener("keydown",e=>{
+        if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-menu-id]")){
+          e.preventDefault();openMenuDetail(e.target.dataset.menuId);
+        }
+      });
+      $("#admin-list").addEventListener("click",e=>{
+        const edit=e.target.closest("[data-admin-edit]");
+        const remove=e.target.closest("[data-admin-delete]");
+        if(edit){
+          const item=menuItems.find(i=>i.id===edit.dataset.adminEdit);if(!item)return;
+          $("#menu-admin-id").value=item.id;$("#menu-admin-name").value=item.name;$("#menu-admin-price").value=String(item.price).replace(/[^\d.]/g,"");$("#menu-admin-category").value=item.category;$("#menu-admin-diet").value=item.diet||"";$("#menu-admin-desc").value=item.desc||"";$("#menu-admin-available").value=item.available===false?"false":"true";$("#menu-admin-save").textContent="Update item";
+        }
+        if(remove){const id=remove.dataset.adminDelete;menuItems=menuItems.filter(i=>i.id!==id);saveMenuItems()}
+      });
+      $(".menu-dialog-close").addEventListener("click",()=>$("#menu-detail-dialog").close());
+    }
+
+    function setupReservation() {
+      const date=$("#date"); date.min=new Date().toISOString().slice(0,10);
+      const time=$("#time");
+      for(let h=12;h<=23;h++) for(let m=0;m<60;m+=30) {
+        if(h===23&&m>30) continue;
+        const raw=h*60+m, label=new Date(2000,0,1,0,raw).toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+        time.add(new Option(label, label));
+      }
+      const guests=$("#guests");
+      for(let i=1;i<=12;i++) guests.add(new Option(i+" guest"+(i>1?"s":""), i));
+    }
+
+    function buildReservationMessage(data) {
+      return `New Table Reservation - Sopariwalas\nName: ${data.name}\nPhone: ${data.phone}\nDate: ${data.date}\nTime: ${data.time}\nGuests: ${data.guests}\nOccasion: ${data.occasion||"None"}\nNote: ${data.note||"None"}`;
+    }
+
+    function setupGallery() {
+      const images=[
+        ["photo-1517248135467-4c7edcad34c4","Warm fine-dine restaurant interior"],
+        ["photo-1414235077428-338989a2e8c0","Chef-plated fine-dine dish"],
+        ["photo-1552566626-52f8b828add9","Elegant dining room"],
+        ["photo-1559339352-11d035aa65de","Restaurant table setting"],
+        ["photo-1547592180-85f173990554","Colourful shared dishes"],
+        ["photo-1550966871-3ed3cdb5ed0c","Premium evening ambience"],
+        ["photo-1544148103-0773bf10d330","Friends dining together"]
+      ];
+      $("#gallery-grid").innerHTML=images.map(([id,alt])=>`<button class="gallery-item" type="button" aria-label="Open image: ${alt}"><img src="https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=78" alt="${alt}" loading="lazy"></button>`).join("");
+      $("#gallery-grid").addEventListener("click",e=>{
+        const item=e.target.closest(".gallery-item"); if(!item)return;
+        const img=item.querySelector("img"), box=$("#lightbox");
+        $("img",box).src=img.src.replace("w=900","w=1600"); $("img",box).alt=img.alt;
+        box.classList.remove("hidden");document.body.classList.add("locked");$("button",box).focus();
+      });
+      const close=()=>{$("#lightbox").classList.add("hidden");document.body.classList.remove("locked")};
+      $("#lightbox button").addEventListener("click",close);
+      $("#lightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)close()});
+      document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+    }
+
+    function applyConfig() {
+      $("#contact-address").textContent=CONFIG.address;
+      $("#contact-hours").textContent=CONFIG.openingHours;
+      $("#maps-link").href=CONFIG.mapsLink;
+      $("#google-review-link").href=CONFIG.mapsLink;
+      $("#menu-maps-link").href=CONFIG.mapsLink;
+      $("#year").textContent=new Date().getFullYear();
+      if(CONFIG.mapsEmbed) $("#map-wrap").innerHTML=`<iframe src="${CONFIG.mapsEmbed}" title="Map showing Sopariwalas" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+      else $("#map-wrap").innerHTML=`<div class="map-fallback"><div><h3>Thaltej, Ahmedabad</h3><a class="btn btn-outline" href="${CONFIG.mapsLink}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>`;
+      if(CONFIG.phone) {$("#contact-phone-row").classList.remove("hidden");$("#contact-phone").textContent=CONFIG.phone;$("#contact-phone").href="tel:"+CONFIG.phone.replace(/[^\d+]/g,"")}
+      if(CONFIG.instagram) {$("#instagram-row").classList.remove("hidden");$("#instagram-link").href=CONFIG.instagram}
+      if(CONFIG.swiggyLink) $("#swiggy-link").href=CONFIG.swiggyLink; else $("#swiggy-card").classList.add("hidden");
+      if(CONFIG.zomatoLink) $("#zomato-link").href=CONFIG.zomatoLink; else $("#zomato-card").classList.add("hidden");
+      if(CONFIG.swiggyDineoutLink) $("#dineout-link").href=CONFIG.swiggyDineoutLink; else $("#dineout-card").classList.add("hidden");
+      if(CONFIG.whatsappNumber) {
+        const wa="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent("Hi Sopariwalas, I would like to place an order.");
+        $("#whatsapp-order-link").href=wa;$("#whatsapp-float").href=wa;$("#whatsapp-float").classList.remove("hidden");
+      } else {
+        $("#whatsapp-order-card").classList.add("hidden");$("#whatsapp-float").classList.add("hidden");
+      }
+      if(CONFIG.heroImage) document.documentElement.style.setProperty("--hero-img",`url("${CONFIG.heroImage}")`);
+      if(CONFIG.aboutImage) document.documentElement.style.setProperty("--about-img",`url("${CONFIG.aboutImage}")`);
+      if(CONFIG.reserveImage) document.documentElement.style.setProperty("--reserve-img",`url("${CONFIG.reserveImage}")`);
+      if(CONFIG.heroVideo) $("#hero-video").src=CONFIG.heroVideo;
+      const schema={
+        "@context":"https://schema.org","@type":"Restaurant","name":"Sopariwalas, Celestial Fine Dine",
+        "description":"Global fusion fine-dine cafe in Ahmedabad","address":{"@type":"PostalAddress","streetAddress":"Next to Baghban Party Plot Road, Thaltej","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380059","addressCountry":"IN"},
+        "openingHours":"Mo-Su 12:00-23:30","hasMap":CONFIG.mapsLink
+      };
+      if(CONFIG.phone) schema.telephone=CONFIG.phone;
+      if(CONFIG.instagram) schema.sameAs=[CONFIG.instagram];
+      $("#local-business-schema").textContent=JSON.stringify(schema);
+    }
+
+    document.addEventListener("click",e=>{
+      const tab=e.target.closest("[data-category]");if(tab){renderMenu(tab.dataset.category);return}
+      const offer=e.target.closest("[data-offer]");if(offer){$("#note").value=offer.dataset.offer;$("#reserve").scrollIntoView({behavior:"smooth"});return}
+    });
+    $("#menu-tabs").addEventListener("click",()=>{});
+    $("#announcement-close").addEventListener("click",()=>{$("#announcement").classList.add("hidden")});
+    const menuToggle=$(".menu-toggle"), navLinks=$("#nav-links");
+    menuToggle.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open))});
+    navLinks.addEventListener("click",e=>{if(e.target.closest("a")){navLinks.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}});
+    window.addEventListener("scroll",()=>$("#nav").classList.toggle("scrolled",scrollY>20),{passive:true});
+
+    $("#reservation-form").onsubmit=e=>{
+      e.preventDefault();let valid=true;
+      $$(".error").forEach(el=>el.textContent="");
+      const data=Object.fromEntries(new FormData(e.currentTarget).entries());
+      ["name","phone","date","time","guests"].forEach(key=>{
+        if(!data[key]){valid=false;$(`[data-error="${key}"]`).textContent="Please complete this field."}
+      });
+      if(!valid)return;
+      const message=buildReservationMessage(data);
+      localStorage.setItem("sopariwalasLastReservation",JSON.stringify(data));
+      submitReservation(data);
+      const confirm=$("#confirmation");confirm.classList.remove("hidden");
+      if(CONFIG.whatsappNumber){
+        window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+      } else {
+        $("#copy-details").dataset.details=message;
+      }
+    };
+    $("#copy-details").addEventListener("click",async e=>{
+      const text=e.currentTarget.dataset.details||buildReservationMessage(JSON.parse(localStorage.getItem("sopariwalasLastReservation")||"{}"));
+      try{await navigator.clipboard.writeText(text);e.currentTarget.textContent="Copied!"}catch{prompt("Copy reservation details:",text)}
+    });
+
+    if ("IntersectionObserver" in window) {
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+      $$(".reveal").forEach(el=>observer.observe(el));
+    } else {
+      $$(".reveal").forEach(el=>el.classList.add("visible"));
+    }
+    applyConfig();renderSchemes();setupMenuManager();setupAIChat();setupReservation();setupGallery();
+  </script>
+</body>
+</html>
